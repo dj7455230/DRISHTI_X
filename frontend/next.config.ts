@@ -11,26 +11,27 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
+    const backendUrl = (process.env.BACKEND_URL || "http://localhost:8000").replace(/\/$/, "");
     return [
       {
         source: "/docs",
-        destination: "http://localhost:8000/api/docs",
+        destination: `${backendUrl}/api/docs`,
       },
       {
         source: "/api/docs",
-        destination: "http://localhost:8000/api/docs",
+        destination: `${backendUrl}/api/docs`,
       },
       {
         source: "/api/openapi.json",
-        destination: "http://localhost:8000/api/openapi.json",
+        destination: `${backendUrl}/api/openapi.json`,
       },
       {
         source: "/uploads/:path*",
-        destination: "http://localhost:8000/uploads/:path*",
+        destination: `${backendUrl}/uploads/:path*`,
       },
       {
         source: "/api/:path*",
-        destination: "http://localhost:8000/api/:path*",
+        destination: `${backendUrl}/api/:path*`,
       },
     ];
   },
